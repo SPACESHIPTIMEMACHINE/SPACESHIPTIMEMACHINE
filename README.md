@@ -1,11 +1,22 @@
-- 👋 Hi, I’m @SPACESHIPTIMEMACHINE
-- 👀 I’m interested in ...
-- 🌱 I’m currently learning ...
-- 💞️ I’m looking to collaborate on ...
-- 📫 How to reach me ...
+# The Luminous Union
 
+An editorial wedding site for Noor & Elias — 12 June 2027, Comporta.
 
-<!---
-SPACESHIPTIMEMACHINE/SPACESHIPTIMEMACHINE is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+Built with Vite + React and hand-written CSS (Bodoni Moda, Inter Tight, DM Mono).
+
+## Edit the wedding
+
+Everything a couple would want to change is in one file: **`src/data/wedding.js`**
+(names, date, venue, manifesto, the four story chapters, the itinerary, the closing
+quote, contact links).
+
+Photography lives in `public/images`; replace those files to swap the pictures.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The dev environment for this workspace is `docker-compose.base44.yml`; see `AGENTS.md`.

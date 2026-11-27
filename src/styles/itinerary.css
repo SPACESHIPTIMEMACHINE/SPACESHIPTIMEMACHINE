@@ -1,0 +1,218 @@
+.itinerary__head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+.itinerary__heading-wrap {
+  grid-column: 1 / span 7;
+}
+
+.itinerary__heading {
+  margin-top: 0.4rem;
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.9;
+}
+
+.itinerary__note {
+  grid-column: 9 / span 4;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink-70);
+}
+
+.itinerary__list {
+  border-top: 0.5px solid var(--ink);
+}
+
+.itin__row {
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.itin__toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 4fr) minmax(0, 2fr) 1.5rem;
+  align-items: baseline;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: clamp(1rem, 2.4vh, 1.6rem) 0;
+  text-align: left;
+  transition: padding-left 0.5s var(--ease);
+}
+
+.itin__toggle:hover {
+  padding-left: 0.85rem;
+}
+
+.itin__time {
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--ink-55);
+}
+
+.itin__title {
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  line-height: 1.04;
+  transition: color 0.4s var(--ease);
+}
+
+.itin__row.is-open .itin__title {
+  color: var(--umber);
+}
+
+.itin__place {
+  justify-self: start;
+  font-size: 0.62rem;
+  color: var(--ink-55);
+}
+
+.itin__sign {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--umber);
+}
+
+.itin__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease);
+}
+
+.itin__row.is-open .itin__panel {
+  grid-template-rows: 1fr;
+}
+
+.itin__panel > div {
+  overflow: hidden;
+}
+
+.itin__inner {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 4fr) minmax(0, 2fr);
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  row-gap: 1.2rem;
+  padding: 0 0 clamp(1.5rem, 3.5vh, 2.4rem);
+}
+
+.itin__text {
+  grid-column: 2;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-70);
+}
+
+.itin__meta {
+  grid-column: 3;
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.itin__meta dt {
+  margin-bottom: 0.4rem;
+}
+
+.itin__meta dd {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-70);
+}
+
+.itin__dress {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border: 0.5px solid var(--umber);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.itin__maplink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--umber);
+  border-bottom: 0.5px solid currentColor;
+  padding-bottom: 0.15rem;
+}
+
+.itin__maplink:hover {
+  color: var(--ink);
+}
+
+.venuemap {
+  grid-column: 3;
+  margin-top: 0.2rem;
+}
+
+.venuemap svg {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.02);
+  border: 0.5px solid var(--rule);
+}
+
+.venuemap__cap {
+  margin-top: 0.45rem;
+  font-size: 0.55rem;
+  color: var(--ink-55);
+}
+
+@media (max-width: 900px) {
+  .itinerary__heading-wrap,
+  .itinerary__note {
+    grid-column: 1 / span 12;
+  }
+
+  .itin__toggle {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    row-gap: 0.35rem;
+  }
+
+  .itin__time {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .itin__title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .itin__place {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .itin__sign {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+
+  .itin__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .itin__text,
+  .itin__meta,
+  .venuemap {
+    grid-column: 1;
+  }
+
+  .itin__text {
+    padding-left: 0;
+  }
+}

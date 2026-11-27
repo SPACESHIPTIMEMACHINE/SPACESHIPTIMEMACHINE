@@ -1,0 +1,257 @@
+.story {
+  position: relative;
+  height: calc(100svh + (var(--n, 4) - 1) * 105svh);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.story__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.story__head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(4rem, 7vh, 5rem) var(--gutter) clamp(0.9rem, 2.2vh, 1.5rem);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.story__title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+  line-height: 1.04;
+}
+
+.story__title em {
+  font-style: italic;
+  color: var(--umber);
+}
+
+.story__count {
+  font-size: 0.62rem;
+}
+
+.story__viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.story__track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+/* ---------------- chapter panel ---------------- */
+
+.chapter {
+  position: relative;
+  flex: 0 0 76vw;
+  height: 100%;
+  padding: clamp(1.5rem, 4vh, 3rem) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(0.75rem, 1.6vw, 1.6rem);
+  align-content: center;
+  border-left: 0.5px solid var(--rule-soft);
+}
+
+.chapter:first-child {
+  border-left: 0;
+}
+
+.chapter__watermark {
+  position: absolute;
+  right: 1vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: min(27vw, 420px);
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+  font-variant-numeric: lining-nums;
+}
+
+.chapter__figure {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  height: min(62svh, 560px);
+  overflow: hidden;
+  z-index: 1;
+  background: var(--limestone-deep);
+}
+
+.chapter__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter__body {
+  grid-column: 5 / span 5;
+  grid-row: 1;
+  align-self: end;
+  z-index: 2;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  padding: clamp(1.2rem, 2vw, 2rem);
+  background: var(--limestone);
+  border: 0.5px solid var(--rule);
+  box-shadow: 0 30px 70px -55px rgba(26, 26, 26, 0.45);
+}
+
+.chapter__title {
+  margin: 0.6rem 0 0.8rem;
+  font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+  line-height: 1.02;
+}
+
+.chapter__text {
+  max-width: 36ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-70);
+}
+
+.chapter__date {
+  display: block;
+  margin-top: 1.2rem;
+  color: var(--ink-55);
+}
+
+.story__end {
+  flex: 0 0 56vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0 var(--gutter);
+  border-left: 0.5px solid var(--rule-soft);
+}
+
+.story__end-line {
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.story__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  /* keeps the scroll hint clear of the floating reply button */
+  padding: clamp(0.75rem, 1.8vh, 1.1rem) calc(var(--gutter) + 8.5rem) clamp(0.75rem, 1.8vh, 1.1rem)
+    var(--gutter);
+  border-top: 0.5px solid var(--rule);
+}
+
+.story__bar {
+  position: relative;
+  flex: 1;
+  height: 0.5px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.story__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--umber);
+  transform: scaleX(var(--story-p, 0));
+  transform-origin: left;
+}
+
+.story__hint {
+  flex: none;
+}
+
+.story__hint-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .story {
+    height: auto;
+  }
+
+  .story__pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .story__head {
+    padding-top: clamp(2rem, 6vh, 3rem);
+  }
+
+  .story__count,
+  .story__hint {
+    display: none;
+  }
+
+  .story__hint-mobile {
+    display: block;
+  }
+
+  .story__viewport {
+    overflow: visible;
+  }
+
+  .story__track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    transform: none !important;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chapter {
+    flex: 0 0 88vw;
+    height: auto;
+    display: block;
+    padding: 1.6rem var(--gutter) 2rem;
+    scroll-snap-align: center;
+    border-left: 0;
+  }
+
+  .chapter__watermark {
+    font-size: 48vw;
+    top: auto;
+    bottom: 0;
+    right: 0;
+  }
+
+  .chapter__figure {
+    height: 42svh;
+    min-height: 260px;
+  }
+
+  .chapter__body {
+    position: relative;
+    margin: -2.2rem 0 0 1rem;
+  }
+
+  .story__end {
+    flex: 0 0 78vw;
+    padding: 2rem var(--gutter);
+    border-left: 0;
+  }
+
+  .story__foot {
+    padding: 1rem var(--gutter);
+  }
+
+  .story__bar {
+    display: none;
+  }
+}

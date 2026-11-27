@@ -1,0 +1,113 @@
+// Every word on the site lives here. Edit names, dates, chapters and details
+// in this one file and the whole page follows.
+
+export const wedding = {
+  couple: {
+    one: 'Noor',
+    two: 'Elias',
+    monogram: 'N · E',
+  },
+  date: {
+    display: '12 June 2027',
+    short: '12 · 06 · 27',
+    long: 'Saturday, the twelfth of June, two thousand and twenty-seven',
+    rsvpBy: '1 May 2027',
+    iso: '2027-06-12T16:00:00+01:00',
+  },
+  place: {
+    venue: 'The Salt Chapel',
+    region: 'Comporta, Portugal',
+    address: 'Rua da Capela 4, 7580-000 Comporta, Portugal',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Comporta+Portugal',
+  },
+  manifesto: [
+    'We are not gathering to mark a beginning, nor an ending — but the long, quiet middle, where two lives stopped being separate.',
+    'Come as you are: sunburnt, late, tender, uncertain.',
+    'Bring your appetite. We have kept a seat for you since the first summer.',
+  ],
+  chapters: [
+    {
+      id: '01',
+      date: '2019',
+      title: 'A Borrowed Umbrella',
+      text: 'We met in a doorway in Lisbon, both soaked, both pretending not to be waiting for the rain to stop. It did not stop for three hours.',
+      image: '/images/hands.jpg',
+      alt: 'Two hands resting together, wedding rings catching low afternoon light',
+    },
+    {
+      id: '02',
+      date: '2021',
+      title: 'Two Cities, One Table',
+      text: 'A year of trains and telephone lines. We learned that distance is only a rumour when someone keeps setting two plates.',
+      image: '/images/veil.jpg',
+      alt: 'A bride in a long veil, turned away from the camera in soft window light',
+    },
+    {
+      id: '03',
+      date: '2024',
+      title: 'The Long Way Home',
+      text: 'A wrong turn in the Alentejo became the detour we still talk about. Somewhere between the cork trees, the plan became a promise.',
+      image: '/images/fabric.jpg',
+      alt: 'A black and white study of silk and lace, fabric falling in deep folds',
+    },
+    {
+      id: '04',
+      date: '2026',
+      title: 'The Quiet Yes',
+      text: 'No band, no crowd — just a kitchen at midnight and a question asked twice, because the first time was too quiet to believe.',
+      image: '/images/shore.jpg',
+      alt: 'A couple standing far apart on an empty shoreline at dusk',
+    },
+  ],
+  itinerary: [
+    {
+      id: 'supper',
+      day: 'Friday 11',
+      time: '19:00',
+      title: 'Welcome Supper',
+      place: 'The Boathouse',
+      dress: 'Linen & Salt',
+      text: 'An easy first night: grilled fish, cold wine, no speeches. Come as you land, however late.',
+      address: 'Doca da Caldeira, Comporta',
+    },
+    {
+      id: 'ceremony',
+      day: 'Saturday 12',
+      time: '16:00',
+      title: 'The Ceremony',
+      place: 'The Salt Chapel',
+      dress: 'Ceremony Formal',
+      text: 'Please be seated by 15:45. The walk from the village takes twelve minutes; heels are a poor choice for cobblestones.',
+      address: 'Rua da Capela 4, Comporta',
+    },
+    {
+      id: 'dinner',
+      day: 'Saturday 12',
+      time: '19:30',
+      title: 'The Long Table',
+      place: 'The Cloister',
+      dress: 'Ceremony Formal',
+      text: 'One table, ninety guests, candlelight until it runs out. Bring a jumper for the small hours.',
+      address: 'Largo do Convento, Comporta',
+    },
+    {
+      id: 'brunch',
+      day: 'Sunday 13',
+      time: '11:00',
+      title: 'Slow Brunch',
+      place: 'Casa da Luz',
+      dress: 'Whatever You Slept In',
+      text: 'Coffee, pastries, and a swim for the brave. No schedule, no seats, no reason to hurry home.',
+      address: 'Praia do Carvalhal, Comporta',
+    },
+  ],
+  quote: {
+    text: 'For one human being to love another: that is perhaps the most difficult of all our tasks; the ultimate, the last test and proof, the work for which all other work is but preparation.',
+    author: 'Rainer Maria Rilke',
+  },
+  contacts: {
+    instagram: '@noorandelias',
+    instagramUrl: 'https://instagram.com',
+    email: 'letters@noorandelias.com',
+  },
+}

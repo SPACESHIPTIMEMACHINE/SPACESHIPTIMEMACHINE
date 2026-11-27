@@ -1,0 +1,119 @@
+.closing {
+  position: relative;
+  padding: var(--section-y) var(--gutter) clamp(1.4rem, 3.5vh, 2.4rem);
+  background: var(--limestone-deep);
+  border-top: 0.5px solid var(--rule);
+}
+
+.closing__inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: clamp(1.2rem, 3vh, 2rem);
+}
+
+.closing__kicker {
+  grid-column: 1 / span 3;
+}
+
+.closing__quote {
+  position: relative;
+  grid-column: 4 / span 9;
+  padding-left: 0.15em;
+  font-size: clamp(1.6rem, 3.5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.closing__mark {
+  position: absolute;
+  left: -0.62em;
+  top: -0.08em;
+  color: var(--umber);
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.closing__author {
+  grid-column: 4 / span 9;
+  color: var(--ink-55);
+}
+
+.closing__line {
+  grid-column: 4 / span 8;
+  margin-top: clamp(1rem, 3vh, 2rem);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--ink-70);
+}
+
+.closing__line a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--umber);
+  transition: color 0.3s var(--ease);
+}
+
+.closing__line a:hover {
+  color: var(--umber);
+}
+
+.closing__end {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-right: 8.5rem;
+  margin-top: clamp(3rem, 9vh, 6rem);
+  padding-top: clamp(1rem, 2vh, 1.4rem);
+  border-top: 0.5px solid var(--rule);
+}
+
+.closing__monogram {
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+}
+
+.closing__end-place {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .closing {
+    padding-bottom: 5.5rem;
+  }
+
+  .closing__end {
+    padding-right: 0;
+  }
+
+  .closing__kicker {
+    grid-column: 1 / span 12;
+  }
+
+  .closing__quote {
+    grid-column: 1 / span 12;
+    padding-left: 0.45em;
+  }
+
+  .closing__mark {
+    left: 0;
+  }
+
+  .closing__author,
+  .closing__line {
+    grid-column: 1 / span 12;
+  }
+
+  .closing__end {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .closing__end-place {
+    text-align: left;
+  }
+}

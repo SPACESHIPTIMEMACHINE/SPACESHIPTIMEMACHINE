@@ -1,0 +1,264 @@
+/* ---------------- fixed chrome ---------------- */
+
+.chrome {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2vh, 1.4rem) var(--gutter);
+  transition:
+    background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+  border-bottom: 0.5px solid transparent;
+}
+
+.chrome.is-solid {
+  background: rgba(244, 241, 238, 0.78);
+  backdrop-filter: blur(14px) saturate(1.05);
+  border-bottom-color: var(--rule);
+}
+
+.monogram {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.monogram__mark {
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.monogram__dot {
+  color: var(--umber);
+  padding: 0 0.08em;
+}
+
+.monogram__sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+}
+
+.compass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+}
+
+.compass__glyph {
+  display: inline-flex;
+  color: var(--ink);
+  transition: transform 0.7s var(--ease);
+}
+
+.compass:hover .compass__glyph,
+.compass[aria-expanded='true'] .compass__glyph {
+  transform: rotate(135deg);
+}
+
+.compass .label {
+  color: var(--ink);
+  font-size: 0.62rem;
+}
+
+/* ---------------- compass menu ---------------- */
+
+.nav {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-chrome) - 1);
+  background: var(--limestone);
+  display: flex;
+  align-items: flex-end;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s linear 0.8s;
+}
+
+.nav.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s;
+}
+
+.nav__inner {
+  width: 100%;
+  padding: clamp(5rem, 12vh, 8rem) var(--gutter) clamp(2rem, 6vh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 0.5px solid var(--rule);
+}
+
+.nav__list li {
+  border-bottom: 0.5px solid var(--rule);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.nav.is-open .nav__list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.18s + var(--i) * 0.07s);
+}
+
+.nav__list a {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(0.4rem, 1.2vh, 0.8rem) 0;
+  transition: padding-left 0.4s var(--ease);
+}
+
+.nav__list a:hover .nav__word {
+  font-style: italic;
+  color: var(--umber);
+}
+
+.nav__num {
+  font-size: 0.6rem;
+  width: 2.5rem;
+  flex: none;
+}
+
+.nav__word {
+  font-size: clamp(2rem, 6.4vw, 4.6rem);
+  line-height: 1;
+}
+
+.nav__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav__rsvp {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.2rem;
+}
+
+.nav__rsvp:hover {
+  color: var(--umber);
+  border-color: var(--umber);
+}
+
+/* ---------------- section rail ---------------- */
+
+.rail {
+  position: fixed;
+  right: clamp(0.65rem, 1.4vw, 1.4rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.rail__dot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.rail__mark {
+  display: block;
+  width: 1.1rem;
+  height: 0.5px;
+  background: var(--ink-40);
+  transition:
+    width 0.4s var(--ease),
+    background-color 0.4s var(--ease);
+}
+
+.rail__dot.is-on .rail__mark {
+  width: 2rem;
+  background: var(--umber);
+}
+
+.rail__label {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-55);
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.rail__dot:hover .rail__label,
+.rail__dot.is-on .rail__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- cursor shadow ---------------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(145, 114, 93, 0.18), rgba(145, 114, 93, 0) 72%);
+  border: 0.5px solid rgba(145, 114, 93, 0.35);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.4s var(--ease);
+  will-change: transform;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--umber);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .rail,
+  .cursor {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .monogram__sub {
+    display: none;
+  }
+}
