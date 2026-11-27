@@ -44,7 +44,7 @@ export default function Hero() {
             alt="A bride in a white dress standing beside a tall window in soft daylight"
             width="1400"
             height="2343"
-            fetchPriority="high"
+            fetchpriority="high"
           />
         </figure>
 
